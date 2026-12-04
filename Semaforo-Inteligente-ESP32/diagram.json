@@ -1,0 +1,97 @@
+
+{
+  "version": 1,
+  "author": "Michael Julian Fernandez Camarena",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRojo",
+      "top": -50,
+      "left": -180,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledAmarillo",
+      "top": 30,
+      "left": -180,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledVerde",
+      "top": 110,
+      "left": -180,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -10,
+      "left": -130,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 70,
+      "left": -130,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 150,
+      "left": -130,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnCruce",
+      "top": 0,
+      "left": 180,
+      "attrs": {
+        "color": "blue",
+        "label": "SOLICITAR CRUCE"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnReinicio",
+      "top": 100,
+      "left": 180,
+      "attrs": {
+        "color": "red",
+        "label": "REINICIAR"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:D25", "r1:2", "red", [] ],
+    [ "r1:1", "ledRojo:A", "red", [] ],
+    [ "ledRojo:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:D26", "r2:2", "orange", [] ],
+    [ "r2:1", "ledAmarillo:A", "orange", [] ],
+    [ "ledAmarillo:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:D27", "r3:2", "green", [] ],
+    [ "r3:1", "ledVerde:A", "green", [] ],
+    [ "ledVerde:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:D32", "btnCruce:1.l", "blue", [] ],
+    [ "btnCruce:2.l", "esp:GND.1", "black", [] ],
+
+    [ "esp:D33", "btnReinicio:1.l", "purple", [] ],
+    [ "btnReinicio:2.l", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
